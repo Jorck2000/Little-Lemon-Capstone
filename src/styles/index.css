@@ -1,0 +1,234 @@
+/* ==========================================================================
+   Little Lemon - Hoja de estilos global
+   Tokens de diseno tomados del sistema de la marca (guia de estilo del curso):
+   verde #495E57, amarillo #F4CE14, salmon #EE9972, durazno #FBDABB.
+   Tipografias: Markazi Text (titulos) y Karla (texto y UI).
+   ========================================================================== */
+
+:root {
+  /* Colores de marca */
+  --ll-green: #495e57;
+  --ll-green-dark: #3a4a45;
+  --ll-yellow: #f4ce14;
+  --ll-salmon: #ee9972;
+  --ll-peach: #fbdabb;
+  --ll-cloud: #edefee;
+  --ll-charcoal: #333333;
+  --ll-white: #ffffff;
+  --ll-danger: #b3261e;
+  --ll-success: #2e6b45;
+
+  /* Tipografia */
+  --font-display: 'Markazi Text', Georgia, 'Times New Roman', serif;
+  --font-body: 'Karla', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+  /* Espaciado y formas (escala de 8 px) */
+  --space-1: 0.5rem;
+  --space-2: 1rem;
+  --space-3: 1.5rem;
+  --space-4: 2rem;
+  --space-5: 3rem;
+  --space-6: 4rem;
+  --radius-sm: 8px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+
+  --shadow-sm: 0 2px 8px rgba(51, 51, 51, 0.08);
+  --shadow-md: 0 8px 24px rgba(51, 51, 51, 0.12);
+
+  --max-width: 1200px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--ll-charcoal);
+  background-color: var(--ll-white);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  font-weight: 500;
+  line-height: 1.1;
+  margin: 0 0 var(--space-2);
+}
+
+h1 {
+  font-size: clamp(3rem, 6vw, 4rem);
+}
+
+h2 {
+  font-size: clamp(2.25rem, 4vw, 2.75rem);
+}
+
+h3 {
+  font-size: 1.5rem;
+  font-family: var(--font-body);
+  font-weight: 700;
+}
+
+p {
+  margin: 0 0 var(--space-2);
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: inherit;
+}
+
+/* --------------------------------------------------------------------------
+   Utilidades de accesibilidad
+   -------------------------------------------------------------------------- */
+
+/* Texto solo para lectores de pantalla (visualmente oculto pero anunciado). */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Enlace "saltar al contenido": invisible hasta recibir el foco por teclado. */
+.skip-link {
+  position: absolute;
+  left: var(--space-2);
+  top: -100px;
+  z-index: 100;
+  padding: var(--space-1) var(--space-2);
+  background: var(--ll-yellow);
+  color: var(--ll-charcoal);
+  font-weight: 700;
+  border-radius: var(--radius-sm);
+  transition: top 0.2s ease-in-out;
+}
+
+.skip-link:focus {
+  top: var(--space-2);
+}
+
+/* Indicador de foco visible y consistente en toda la aplicacion. */
+:where(a, button, input, select, textarea, [tabindex]):focus-visible {
+  outline: 3px solid var(--ll-salmon);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
+}
+
+/* Respeta la preferencia del sistema de reducir el movimiento. */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Layout base
+   -------------------------------------------------------------------------- */
+
+.container {
+  width: 100%;
+  max-width: var(--max-width);
+  margin-inline: auto;
+  padding-inline: var(--space-2);
+}
+
+.app-shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.app-shell > main {
+  flex: 1;
+}
+
+.section {
+  padding-block: var(--space-5);
+}
+
+/* --------------------------------------------------------------------------
+   Botones
+   -------------------------------------------------------------------------- */
+
+.btn {
+  display: inline-block;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 700;
+  padding: 0.75rem 1.75rem;
+  border: 2px solid transparent;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  text-decoration: none;
+  text-align: center;
+  transition: transform 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+}
+
+.btn:active {
+  transform: translateY(0);
+}
+
+.btn--primary {
+  background-color: var(--ll-yellow);
+  color: var(--ll-charcoal);
+}
+
+.btn--primary:hover {
+  background-color: #ffd83d;
+}
+
+.btn--secondary {
+  background-color: transparent;
+  color: var(--ll-green);
+  border-color: var(--ll-green);
+}
+
+.btn--secondary:hover {
+  background-color: var(--ll-green);
+  color: var(--ll-white);
+}
+
+.btn[disabled],
+.btn[aria-disabled='true'] {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.btn--block {
+  width: 100%;
+}

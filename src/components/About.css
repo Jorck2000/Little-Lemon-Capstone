@@ -1,0 +1,65 @@
+.about {
+  background-color: var(--ll-white);
+}
+
+.about__inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-4);
+  align-items: center;
+}
+
+.about__title {
+  color: var(--ll-green);
+  margin-bottom: 0;
+}
+
+.about__subtitle {
+  font-family: var(--font-display);
+  font-size: 1.75rem;
+  margin-bottom: var(--space-2);
+}
+
+.about__gallery {
+  position: relative;
+  min-height: 380px;
+}
+
+.about__image {
+  width: 62%;
+  height: auto;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-md);
+  position: absolute;
+}
+
+.about__image--back {
+  top: 0;
+  right: 0;
+}
+
+.about__image--front {
+  bottom: 0;
+  left: 0;
+  z-index: 1;
+}
+
+@media (max-width: 900px) {
+  .about__inner {
+    grid-template-columns: 1fr;
+  }
+
+  /* En movil las dos fotos pasan a una rejilla simple, sin superposicion. */
+  .about__gallery {
+    position: static;
+    min-height: 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-2);
+  }
+
+  .about__image {
+    position: static;
+    width: 100%;
+  }
+}

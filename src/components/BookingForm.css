@@ -1,0 +1,137 @@
+.booking-form {
+  background-color: var(--ll-white);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-md);
+  padding: var(--space-3);
+  display: grid;
+  gap: var(--space-2);
+}
+
+.booking-form__title {
+  margin: 0;
+  color: var(--ll-green);
+}
+
+.booking-form__hint {
+  margin: 0;
+  font-size: 0.9375rem;
+  color: #5c5c5c;
+}
+
+.booking-form__fieldset {
+  border: 1px solid var(--ll-cloud);
+  border-radius: var(--radius-sm);
+  padding: var(--space-2);
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+}
+
+.booking-form__fieldset legend {
+  padding-inline: var(--space-1);
+  font-weight: 800;
+  color: var(--ll-green);
+}
+
+/* --- Resumen de errores ---------------------------------------------------
+   Permanece en el DOM (vacio) para que role="alert" ya este registrado
+   cuando aparezca el contenido, de modo que se anuncie de forma fiable. */
+.booking-form__summary {
+  display: none;
+}
+
+.booking-form__summary--visible {
+  display: block;
+  padding: var(--space-2);
+  border-radius: var(--radius-sm);
+  border-left: 6px solid var(--ll-danger);
+  background-color: #fdecea;
+  color: #7a1a14;
+}
+
+.booking-form__summary-title {
+  margin: 0 0 var(--space-1);
+  font-size: 1.0625rem;
+}
+
+.booking-form__summary ul {
+  margin: 0;
+  padding-left: 1.25rem;
+}
+
+.booking-form__summary a {
+  color: inherit;
+}
+
+/* --- Campos --------------------------------------------------------------- */
+.field {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.field label {
+  font-weight: 700;
+  color: var(--ll-charcoal);
+}
+
+.field input,
+.field select {
+  font-family: var(--font-body);
+  font-size: 1rem;
+  padding: 0.75rem;
+  border: 2px solid #c9cec9;
+  border-radius: var(--radius-sm);
+  background-color: var(--ll-white);
+  color: var(--ll-charcoal);
+  width: 100%;
+}
+
+.field input:hover,
+.field select:hover {
+  border-color: var(--ll-green);
+}
+
+.field input[aria-invalid='true'],
+.field select[aria-invalid='true'] {
+  border-color: var(--ll-danger);
+  background-color: #fffafa;
+}
+
+.field__help {
+  margin: 0;
+  font-size: 0.875rem;
+  color: #5c5c5c;
+}
+
+/* El error no depende solo del color: lleva un icono de advertencia. */
+.field__error {
+  margin: 0;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  color: var(--ll-danger);
+}
+
+.field__error::before {
+  content: '\26A0';
+  margin-right: 0.4rem;
+}
+
+.booking-form__submit {
+  margin-top: var(--space-1);
+  font-size: 1.0625rem;
+}
+
+@media (min-width: 768px) {
+  /* En pantallas anchas los campos cortos comparten fila. */
+  .booking-form__fieldset {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .booking-form__fieldset legend {
+    grid-column: 1 / -1;
+  }
+
+  .booking-form__fieldset .field:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+}

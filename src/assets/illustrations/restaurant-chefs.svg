@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 440" role="img" aria-hidden="true">
+  <defs><clipPath id="cutB"><rect width="400" height="440" rx="20"/></clipPath></defs>
+  <g clip-path="url(#cutB)">
+    <rect width="400" height="440" fill="#495E57"/>
+    <circle cx="200" cy="150" r="180" fill="#41544E"/>
+    <g>
+      <ellipse cx="140" cy="176" rx="52" ry="58" fill="#C68863"/>
+      <path d="M88 168c0-34 24-58 52-58s52 24 52 58c0-14-20-24-52-24s-52 10-52 24z" fill="#3A2E2A"/>
+      <path d="M104 236c12 10 24 14 36 14s24-4 36-14c30 12 48 38 48 74v40H56v-40c0-36 18-62 48-74z" fill="#EDEFEE"/>
+      <path d="M140 250l16 34-16 16-16-16z" fill="#F4CE14"/>
+      <g fill="#3A4A45"><circle cx="124" cy="174" r="5"/><circle cx="158" cy="174" r="5"/></g>
+      <path d="M126 196c8 7 20 7 28 0" stroke="#3A4A45" stroke-width="4" fill="none" stroke-linecap="round"/>
+    </g>
+    <g>
+      <ellipse cx="272" cy="196" rx="48" ry="54" fill="#8D5A3E"/>
+      <path d="M224 190c0-32 22-54 48-54s48 22 48 54c0-12-18-22-48-22s-48 10-48 22z" fill="#241C19"/>
+      <path d="M238 250c10 10 22 14 34 14s24-4 34-14c28 12 44 36 44 70v50H194v-50c0-34 16-58 44-70z" fill="#EE9972"/>
+      <g fill="#241C19"><circle cx="258" cy="194" r="5"/><circle cx="288" cy="194" r="5"/></g>
+      <path d="M258 214c8 7 20 7 28 0" stroke="#241C19" stroke-width="4" fill="none" stroke-linecap="round"/>
+    </g>
+    <g fill="#F4CE14" transform="translate(52 372) rotate(-12)">
+      <ellipse rx="34" ry="24"/>
+      <path d="M18-19c11-8 21-7 23-2 3 6-4 13-16 16-10 2-17 0-18-6 0-4 4-6 11-8z" fill="#3A4A45"/>
+    </g>
+  </g>
+</svg>
